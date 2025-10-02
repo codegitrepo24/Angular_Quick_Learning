@@ -1,0 +1,26 @@
+<!-- Interpolation {{data}} -->
+<h2>{{title}}</h2>
+<p>{{count}}</p>
+
+<!-- Event Binding = <button (click)="doSomething"></button> -->
+<button (click)="increment()">+</button>
+<button (click)="decrement()">-</button>
+
+<!-- Two-way binding: <input [(ngModel)]="name"> -->
+<input [(ngModel)]="title" placeholder="Change Title">
+
+
+<br>
+
+<button (click)="toggleList()">Toggle List</button>
+
+<!-- ngIf = Conditional rendering -->
+<ul *ngIf="showList">
+    <!-- ngFor = Loops -->
+    <li *ngFor="let fruit of fruits let i = index" [ngStyle]="{'background-color': i % 2 === 0 ? 'lightyellow' : 'lightgreen',
+    'font-size': (i + 1) * 10 + 'px'}" [ngClass]="{'red-text': fruit === 'Apple', 'blue-text': fruit !== 'Apple'}">
+        <!--[ngClass] = add/remove classes dynamically -->
+        <!-- [ngStyle] = Inline style dynamically -->
+        {{fruit}}
+    </li>
+</ul>
